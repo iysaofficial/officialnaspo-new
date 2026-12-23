@@ -39,6 +39,11 @@ const menu = [
     label: "Sertifikat",
     submenu: [
       {
+        label: "Sertifikat Juri Online 2026",
+        target: "_blank",
+        href: "https://drive.google.com/drive/folders/18ue8hwdff86_ZlSjaRgDOCJH6kRm2FrM?usp=sharing",
+      },
+      {
         label: "Sertifikat Pembimbing 2025",
         target: "_blank",
         href: "https://drive.google.com/drive/folders/1Ipqe4viB95p3RzcNFuj2BA6pdXpGHaEf?usp=sharing ",
