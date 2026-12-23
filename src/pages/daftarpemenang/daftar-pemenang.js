@@ -3,6 +3,7 @@ import Link from "next/link";
 import Navigation from "@/components/Navbar";
 import Breadcrumb from "@/components/Breadcrumb";
 import Footer from "@/components/Footer";
+import { edisiPemenang } from "@/lib/pemenangDasbor";
 
 const tahunList = [
   {
@@ -32,7 +33,7 @@ const tahunList = [
   },
 ];
 
-export default function DaftarPemenang() {
+export default function DaftarPemenang({ tahunBaru = [] }) {
   return (
     <>
       <Head>
@@ -48,7 +49,7 @@ export default function DaftarPemenang() {
         <h2 className="winner-subtitle">Daftar Pemenang</h2>
         <p>Pilih berdasarkan tahun event yang Anda ikuti</p>
         <div className="winner-year-list">
-          {tahunList.map((t) =>
+          {[...tahunBaru.map((t) => ({ label: t, href: `/daftarpemenang/${t}` })), ...tahunList].map((t) =>
             t.target === "_blank" ? (
               <a
                 key={t.label}
@@ -71,4 +72,10 @@ export default function DaftarPemenang() {
       <Footer />
     </>
   );
+}
+
+/* Edisi 2026 dst. dibaca dari dashboard; API gagal tidak boleh menjatuhkan halaman. */
+export async function getStaticProps() {
+  const edisi = await edisiPemenang().catch(() => []);
+  return { props: { tahunBaru: edisi.map((e) => e.tahun) }, revalidate: 300 };
 }
